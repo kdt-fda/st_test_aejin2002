@@ -2,6 +2,8 @@ import streamlit as st
 from sqlalchemy import create_engine, Table, Column, Integer, String, MetaData
 from faker import Faker
 import pandas as pd
+from streamlit_autorefresh import st_autorefresh
+
 
 engine = create_engine('sqlite:///users.db')
 metadata=MetaData()
@@ -46,3 +48,4 @@ def load_data():
 data=load_data()
 st.dataframe(data)
     
+st.autorefresh(interval=3000)
